@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rota Tecnica | Goiania</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIINfQFqYJyHLkCcR4JfHm3I0Y5bVC8w1Vg="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="control-panel" aria-label="Painel de rotas">
+        <header class="brand">
+          <div>
+            <p class="eyebrow">Planilha de rotas</p>
+            <h1>Rota Tecnica Goiania</h1>
+          </div>
+          <span id="connectionStatus" class="connection-pill">Carregando</span>
+        </header>
+
+        <section class="metrics" aria-label="Resumo">
+          <article>
+            <strong id="metricTechs">0</strong>
+            <span>tecnicos</span>
+          </article>
+          <article>
+            <strong id="metricPending">0</strong>
+            <span>pendentes</span>
+          </article>
+          <article>
+            <strong id="metricDone">0</strong>
+            <span>feitas</span>
+          </article>
+        </section>
+
+        <section class="filters" aria-label="Filtros">
+          <label class="search-field">
+            <span>Aba da planilha</span>
+            <select id="sheetSelect"></select>
+          </label>
+          <label class="search-field">
+            <span>Buscar</span>
+            <input id="searchInput" type="search" placeholder="Tecnico, cliente, login, setor ou causa" />
+          </label>
+          <div class="segmented" role="group" aria-label="Status">
+            <button class="active" type="button" data-filter="todos">Todos</button>
+            <button type="button" data-filter="em_atendimento">Agora</button>
+            <button type="button" data-filter="atrasado">Atraso</button>
+            <button type="button" data-filter="aguardando">Prox.</button>
+            <button type="button" data-filter="finalizado">Fim</button>
+          </div>
+        </section>
+
+        <section class="technician-list" aria-label="Tecnicos">
+          <div class="section-title">
+            <h2>Tecnicos</h2>
+            <button id="refreshButton" type="button">Atualizar</button>
+          </div>
+          <div id="technicianList" class="list"></div>
+        </section>
+      </aside>
+
+      <section class="map-area" aria-label="Mapa operacional">
+        <div id="map"></div>
+        <div class="event-dock" aria-label="Rotas do tecnico">
+          <div class="section-title">
+            <h2 id="routeTitle">Rotas da aba</h2>
+            <span id="lastUpdate">Sem atualizacao</span>
+          </div>
+          <div id="routeFeed" class="event-feed"></div>
+        </div>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

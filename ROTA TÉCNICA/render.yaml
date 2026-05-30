@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: rota-tecnica-goiania
+    env: node
+    plan: free
+    buildCommand: ""
+    startCommand: "npm start"
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: SHEET_ID
+        value: 1YGiWk-_N_Ue1AYlLy_kGv4J3GaGuOc7anrEup5gVyY8
+      - key: SHEET_REFRESH_MS
+        value: 60000
